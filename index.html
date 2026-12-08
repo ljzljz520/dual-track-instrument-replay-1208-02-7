@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双轨仪表回放窗 · DTRTAPE1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34">
+            <path d="M2 20 L8 20 L11 8 L15 26 L19 14 L22 20 L30 20" fill="none" stroke="#6ea8fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 25 L30 25" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>双轨仪表回放窗</h1>
+          <p class="subtitle">DTRTAPE1 流式试带 · 字节级接收 · 暂停 / 续传 · 采样点逐点确认</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-open-example" class="btn btn-primary" type="button">
+          <span class="btn-ico" aria-hidden="true">▶</span>打开示例试带
+        </button>
+        <button id="btn-open-file" class="btn" type="button">打开试带文件…</button>
+        <input id="file-input" type="file" accept=".dtr,.bin,application/octet-stream" hidden>
+        <span class="action-divider" aria-hidden="true"></span>
+        <button id="btn-pause" class="btn" type="button" disabled>暂停</button>
+        <button id="btn-resume" class="btn btn-accent" type="button" disabled>续传</button>
+        <button id="btn-close" class="btn btn-ghost" type="button" disabled>关闭窗口</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="session-bar" aria-label="会话状态">
+        <div class="session-meta">
+          <span class="session-label">当前试带</span>
+          <span id="tape-name" class="tape-name">未打开试带</span>
+          <span id="session-phase" class="phase-pill phase-idle">未打开</span>
+        </div>
+        <div class="session-progress" aria-hidden="true">
+          <div class="progress-track"><div id="session-progress-bar" class="progress-bar"></div></div>
+          <span id="session-progress-text" class="progress-text">0 / 0 B（0%）</span>
+        </div>
+        <div class="bench-row">
+          <button id="btn-bench" class="btn btn-small" type="button">性能自检 · 连续开关 500 份 64KiB</button>
+          <span id="bench-result" class="bench-result" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div id="tracks-grid" class="tracks-grid" aria-label="双轨回放曲线"></div>
+
+      <section class="log-panel" aria-label="接收日志">
+        <header class="log-head">
+          <h2>接收日志</h2>
+          <button id="btn-clear-log" class="btn btn-tiny" type="button">清空</button>
+        </header>
+        <ul id="log-list" class="log-list"></ul>
+      </section>
+
+      <footer class="footer">
+        <span>格式 DTRTAPE1（小端）：容器头 32B · 轨头 24B · 样点 16B = u64 时刻(µs) + f64 读数 · 轨 END + 容器 TEND 双重 CRC32</span>
+        <span class="footer-hint">可将 .dtr 试带拖入窗口打开</span>
+      </footer>
+    </main>
+
+    <div id="drop-hint" class="drop-hint" aria-hidden="true">松开以打开试带文件</div>
+    <div id="bench-mount" class="bench-mount" aria-hidden="true"></div>
+  </div>
+
+  <script src="src/dtr-core.js"></script>
+  <script src="src/example-tape.js"></script>
+  <script src="src/replay-window.js"></script>
+  <script src="src/ui.js"></script>
+  <script>
+    window.DTRUI.mountApp();
+  </script>
+</body>
+</html>

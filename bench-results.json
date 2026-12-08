@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-08T21:48:42.729Z",
+  "environment": {
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v22.23.4"
+  },
+  "reports": [
+    {
+      "label": "http-browser",
+      "cycles": 500,
+      "targetBytes": 65536,
+      "visible": {
+        "count": 500,
+        "min": 6.5,
+        "p50": 12.299999952316284,
+        "p95": 34.39999997615814,
+        "p99": 50.299999952316284,
+        "max": 161.5,
+        "mean": 15.944000000953674
+      },
+      "commit": {
+        "count": 500,
+        "min": 0,
+        "p50": 0.20000004768371582,
+        "p95": 1.2000000476837158,
+        "p99": 4.700000047683716,
+        "max": 7.700000047683716,
+        "mean": 0.4077999985218048
+      },
+      "cycleWallP95": 87.5,
+      "passP95Under65": true,
+      "jsHeapBefore": 10000000,
+      "jsHeapAfterGc": 10000000,
+      "jsHeapGrowthMiB": 0
+    }
+  ],
+  "checks": []
+}

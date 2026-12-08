@@ -1,0 +1,171 @@
+{
+  "format": "DTRTAPE1",
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "scenarioSeed": 20261208,
+  "files": {
+    "full": "dual-track-example.full.dtr",
+    "pausedPrefix": "dual-track-example.paused.dtr",
+    "resumeSuffix": "dual-track-example.resume.bin",
+    "bench64k": "tape-64k-sample.dtr"
+  },
+  "pauseCut": 267,
+  "pause": {
+    "trackId": 2,
+    "recordIndex": 10,
+    "recordNumber": 11,
+    "byteOffsetInRecord": 11,
+    "recordSize": 16,
+    "partialBytes": 11,
+    "confirmedBeforePause": 10
+  },
+  "sizes": {
+    "fullBytes": 508,
+    "prefixBytes": 267,
+    "suffixBytes": 241,
+    "bench64kBytes": 65536
+  },
+  "expected": {
+    "track1": {
+      "id": 1,
+      "statusText": "无采样",
+      "sampleCount": 0,
+      "points": []
+    },
+    "track2": {
+      "id": 2,
+      "initialStatusText": "等待续传",
+      "initialConfirmedPoints": 10,
+      "finalStatusText": "回放完成",
+      "sampleCount": 24,
+      "points": [
+        {
+          "tUs": "0",
+          "t": 0,
+          "v": 3.340374535
+        },
+        {
+          "tUs": "100000",
+          "t": 100000,
+          "v": 3.951555967
+        },
+        {
+          "tUs": "200000",
+          "t": 200000,
+          "v": 3.831021058
+        },
+        {
+          "tUs": "300000",
+          "t": 300000,
+          "v": 4.022436606
+        },
+        {
+          "tUs": "400000",
+          "t": 400000,
+          "v": 4.290711532
+        },
+        {
+          "tUs": "500000",
+          "t": 500000,
+          "v": 3.664028216
+        },
+        {
+          "tUs": "600000",
+          "t": 600000,
+          "v": 2.659934693
+        },
+        {
+          "tUs": "700000",
+          "t": 700000,
+          "v": 2.467125397
+        },
+        {
+          "tUs": "800000",
+          "t": 800000,
+          "v": 2.519705725
+        },
+        {
+          "tUs": "900000",
+          "t": 900000,
+          "v": 2.046956293
+        },
+        {
+          "tUs": "1000000",
+          "t": 1000000,
+          "v": 2.058029303
+        },
+        {
+          "tUs": "1100000",
+          "t": 1100000,
+          "v": 3.038832449
+        },
+        {
+          "tUs": "1200000",
+          "t": 1200000,
+          "v": 3.779750549
+        },
+        {
+          "tUs": "1300000",
+          "t": 1300000,
+          "v": 3.741361961
+        },
+        {
+          "tUs": "1400000",
+          "t": 1400000,
+          "v": 3.969988182
+        },
+        {
+          "tUs": "1500000",
+          "t": 1500000,
+          "v": 4.400840551
+        },
+        {
+          "tUs": "1600000",
+          "t": 1600000,
+          "v": 3.94785778
+        },
+        {
+          "tUs": "1700000",
+          "t": 1700000,
+          "v": 2.929062388
+        },
+        {
+          "tUs": "1800000",
+          "t": 1800000,
+          "v": 2.600167522
+        },
+        {
+          "tUs": "1900000",
+          "t": 1900000,
+          "v": 2.608444754
+        },
+        {
+          "tUs": "2000000",
+          "t": 2000000,
+          "v": 2.091461789
+        },
+        {
+          "tUs": "2100000",
+          "t": 2100000,
+          "v": 1.92097723
+        },
+        {
+          "tUs": "2200000",
+          "t": 2200000,
+          "v": 2.758492124
+        },
+        {
+          "tUs": "2300000",
+          "t": 2300000,
+          "v": 3.559192276
+        }
+      ]
+    }
+  },
+  "pausedPrefixParsed": {
+    "track1Status": "empty",
+    "track1Count": 0,
+    "track2Count": 10,
+    "track2PartialBytes": null
+  },
+  "resumeStreamOk": true
+}
