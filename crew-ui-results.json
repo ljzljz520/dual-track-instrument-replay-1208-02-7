@@ -1,0 +1,235 @@
+{
+  "tool": "tools/crew-ui-check.mjs",
+  "timestamp": "2026-12-09T03:01:14.495Z",
+  "pass": true,
+  "port": 8151,
+  "shotDir": "/tmp/crew-ui",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "initial": {
+    "stats": {
+      "shifts": "24 / 24",
+      "confirmed": "22",
+      "pending": "2",
+      "late": "1（3000ms）",
+      "unresolved": "1",
+      "pendingMin": "9"
+    },
+    "chips": {
+      "actualExit": [
+        "实际退场 15m"
+      ],
+      "emptyStage": [
+        "确认空台 60m"
+      ],
+      "pause": [
+        "传输暂停 4m"
+      ],
+      "missing": [
+        "缺凭据 5m"
+      ]
+    },
+    "lateMarker": {
+      "text": "签·迟3s",
+      "lateMs": "3000",
+      "shift": "S13"
+    }
+  },
+  "afterSupplement": {
+    "lastChanged": [
+      "S16"
+    ],
+    "suppMarker": {
+      "text": "签·补",
+      "shift": "S16",
+      "title": "S16 补签交班 16:00:01（班长补签）"
+    },
+    "s16ChipsAfter": [],
+    "rowsAfter": 24
+  },
+  "concurrency": {
+    "firstMs": 953.6000000238419,
+    "wallMs": 953.7000000476837,
+    "consistent": true,
+    "pass": true
+  },
+  "scale": {
+    "ms": 189.60000002384186,
+    "scanMs": 188.10000002384186,
+    "pass": true,
+    "sampleCount": 3000000
+  },
+  "checks": [
+    {
+      "name": "页面无脚本错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "控制台无 error 级日志",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无失败的资源请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CrewApp 已挂载且版本存在",
+      "ok": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "工时单渲染 24 个班次主行",
+      "ok": true,
+      "detail": "rows=24"
+    },
+    {
+      "name": "配套 24 个明细行",
+      "ok": true,
+      "detail": "detailRows=24"
+    },
+    {
+      "name": "汇总-班次总数=24 / 24",
+      "ok": true,
+      "detail": "24 / 24"
+    },
+    {
+      "name": "汇总-复核通过=22",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "汇总-待核班次=2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "汇总-迟到签=1（3000ms）",
+      "ok": true,
+      "detail": "1（3000ms）"
+    },
+    {
+      "name": "汇总-未归属证据=1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "汇总-待核分钟=9（S12 4 + S16 5）",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "时间轴 24 个门牌标记且都带班次归属",
+      "ok": true,
+      "detail": "24/24"
+    },
+    {
+      "name": "两组上台标记共 48 个",
+      "ok": true,
+      "detail": "enter=48"
+    },
+    {
+      "name": "两组退场标记共 48 个",
+      "ok": true,
+      "detail": "exit=48"
+    },
+    {
+      "name": "交班签标记 23 个（S16 为缺签占位）",
+      "ok": true,
+      "detail": "signs=23"
+    },
+    {
+      "name": "迟到 3 秒标记存在：text=签·迟3s data-late-ms=3000 归属 S13",
+      "ok": true,
+      "detail": "{\"text\":\"签·迟3s\",\"lateMs\":\"3000\",\"shift\":\"S13\"}"
+    },
+    {
+      "name": "S16 缺签占位存在 [data-missing-sign=S16]",
+      "ok": true,
+      "detail": "{\"text\":\"缺签\",\"shift\":\"S16\"}"
+    },
+    {
+      "name": "四类段 chip 齐全且分钟数精确",
+      "ok": true,
+      "detail": "{\"actualExit\":[\"实际退场 15m\"],\"emptyStage\":[\"确认空台 60m\"],\"pause\":[\"传输暂停 4m\"],\"missing\":[\"缺凭据 5m\"]}"
+    },
+    {
+      "name": "待核证据列表仅 DP-UNKNOWN-TIME",
+      "ok": true,
+      "detail": "DP-UNKNOWN-TIME"
+    },
+    {
+      "name": "补签按钮仅 S16 一个",
+      "ok": true,
+      "detail": "[\"S16\"]"
+    },
+    {
+      "name": "TRK2 传输暂停带标签横向完整显示（不竖排）",
+      "ok": true,
+      "detail": "传输暂停 4m"
+    },
+    {
+      "name": "S13 徽章=复核通过，S16 徽章=待核",
+      "ok": true,
+      "detail": "复核通过 / 待核"
+    },
+    {
+      "name": "补签后 lastChanged 深等于 [S16]",
+      "ok": true,
+      "detail": "[\"S16\"]"
+    },
+    {
+      "name": "补签后 S16 徽章=复核通过",
+      "ok": true,
+      "detail": "复核通过"
+    },
+    {
+      "name": "补签后 S16 缺签占位消失",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "时间轴出现 S16「签·补」标记",
+      "ok": true,
+      "detail": "{\"text\":\"签·补\",\"shift\":\"S16\",\"title\":\"S16 补签交班 16:00:01（班长补签）\"}"
+    },
+    {
+      "name": "S16 行缺凭据段 chip 已移除",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "S16 行触发 row-changed 高亮（或刚结束）",
+      "ok": true,
+      "detail": "flash=true"
+    },
+    {
+      "name": "补签后仍是 24 个班次行",
+      "ok": true,
+      "detail": "rows=24"
+    },
+    {
+      "name": "浏览器内 10 并发 3M 自检通过且首表 ≤2000ms",
+      "ok": true,
+      "detail": "{\"firstMs\":\"954\",\"wallMs\":\"954\",\"consistent\":true}"
+    },
+    {
+      "name": "性能面板文案含「通过」与实测毫秒",
+      "ok": true,
+      "detail": "10 人并发同日 · 300 万采样：首张完整工时表 954 ms（预算 2000）；全部返回 954 ms；10 份结果一致=true → 通过"
+    },
+    {
+      "name": "300 万采样单遍复核按钮自检通过（≤2000ms, count=3000000）",
+      "ok": true,
+      "detail": "{\"ms\":\"190\",\"scanMs\":\"188\",\"sampleCount\":3000000}"
+    },
+    {
+      "name": "全部交互后仍无页面脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

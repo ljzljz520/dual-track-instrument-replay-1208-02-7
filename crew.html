@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>班组工时复核 · 双轨记录 × 上台打卡 × 交班签</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="crew-app" class="app crew-app">
+    <header class="topbar crew-topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34">
+            <rect x="3" y="5" width="26" height="22" rx="3" fill="none" stroke="#6ea8fe" stroke-width="2"/>
+            <path d="M8 12h16M8 17h10M8 22h13" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>班组工时复核</h1>
+          <p class="subtitle">双轨记录 · 两组人上台打卡 · 交班签 · 门牌打卡 并排对回 · 实际退场 / 确认空台 / 传输暂停 分类型定位缺凭据段</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="index.html">← 双轨回放窗</a>
+        <input id="crew-date" class="crew-date-input" type="date" value="2026-12-08" aria-label="复核日期">
+        <button id="btn-crew-review" class="btn btn-primary" type="button">复核当天工时单</button>
+        <button id="btn-crew-concurrency" class="btn" type="button">十人并发查询自检</button>
+        <button id="btn-crew-scale" class="btn btn-accent" type="button">300 万采样 · 2 秒自检</button>
+      </div>
+    </header>
+
+    <section class="crew-summary" id="crew-summary" aria-label="复核汇总">
+      <div class="crew-stat" data-stat-card="shifts">
+        <label>班次总数（逐一对回门牌）</label>
+        <strong class="crew-stat-value" data-stat="shifts">–</strong>
+      </div>
+      <div class="crew-stat crew-stat-ok">
+        <label>复核通过</label>
+        <strong class="crew-stat-value" data-stat="confirmed">–</strong>
+      </div>
+      <div class="crew-stat crew-stat-warn">
+        <label>待核班次</label>
+        <strong class="crew-stat-value" data-stat="pending">–</strong>
+      </div>
+      <div class="crew-stat crew-stat-amber">
+        <label>迟到交班签</label>
+        <strong class="crew-stat-value" data-stat="late">–</strong>
+      </div>
+      <div class="crew-stat crew-stat-red">
+        <label>未归属 / 未知时间证据</label>
+        <strong class="crew-stat-value" data-stat="unresolved">–</strong>
+      </div>
+      <div class="crew-stat">
+        <label>待核分钟（不计给任何班）</label>
+        <strong class="crew-stat-value" data-stat="pendingMin">–</strong>
+      </div>
+      <div class="crew-stat crew-stat-wide">
+        <label>查询自检结果（10 并发 / 300 万采样）</label>
+        <strong class="crew-stat-value crew-perf" id="crew-perf-result" role="status" aria-live="polite">尚未运行自检</strong>
+      </div>
+    </section>
+
+    <section class="crew-panel" aria-label="多源并排时间轴">
+      <header class="crew-panel-head">
+        <h2>并排核对时间轴</h2>
+        <div class="crew-legend" aria-hidden="true">
+          <span class="lg lg-door">门牌打卡</span>
+          <span class="lg lg-enter">上台打卡</span>
+          <span class="lg lg-exit">退场打卡·实际退场</span>
+          <span class="lg lg-sign">交班签</span>
+          <span class="lg lg-late">迟到 3 秒</span>
+          <span class="lg lg-empty">确认空台</span>
+          <span class="lg lg-pause">传输暂停·待核</span>
+          <span class="lg lg-missing">缺凭据·待核</span>
+        </div>
+      </header>
+      <div class="crew-timeline" id="crew-timeline">
+        <div class="tl-ruler" id="tl-ruler"></div>
+        <div class="tl-lane" data-lane="door">
+          <div class="tl-lane-label">门牌打卡<br><small>MP-01…24</small></div>
+          <div class="tl-track" id="tl-track-door"></div>
+        </div>
+        <div class="tl-lane" data-lane="g1">
+          <div class="tl-lane-label">一组 G1<br><small>上台 / 退场</small></div>
+          <div class="tl-track" id="tl-track-g1"></div>
+        </div>
+        <div class="tl-lane" data-lane="g2">
+          <div class="tl-lane-label">二组 G2<br><small>上台 / 退场</small></div>
+          <div class="tl-track" id="tl-track-g2"></div>
+        </div>
+        <div class="tl-lane" data-lane="sign">
+          <div class="tl-lane-label">交班签<br><small>每班一张</small></div>
+          <div class="tl-track" id="tl-track-sign"></div>
+        </div>
+        <div class="tl-lane" data-lane="trk1">
+          <div class="tl-lane-label">双轨 TRK1<br><small>空载状态通道</small></div>
+          <div class="tl-track tl-band-track" id="tl-track-trk1"></div>
+        </div>
+        <div class="tl-lane" data-lane="trk2">
+          <div class="tl-lane-label">双轨 TRK2<br><small>采样读数通道</small></div>
+          <div class="tl-track tl-band-track" id="tl-track-trk2"></div>
+        </div>
+      </div>
+      <p class="crew-hint">点击任意班次标记或表格行可联动定位；时间轴为复核日 UTC+8 00:00–24:00。未知时间证据不绘入时间轴，列在下方「待核证据」。</p>
+    </section>
+
+    <section class="crew-panel" aria-label="工时单">
+      <header class="crew-panel-head">
+        <h2>班组工时单（24 班）</h2>
+        <span class="crew-panel-note" id="crew-table-note">首表由确定性当日数据即时生成</span>
+      </header>
+      <div class="crew-table-wrap">
+        <table class="crew-table" id="crew-table">
+          <thead>
+            <tr>
+              <th>班次</th>
+              <th>计划时间窗</th>
+              <th>门牌打卡对回</th>
+              <th>一组 上台 / 退场</th>
+              <th>二组 上台 / 退场</th>
+              <th>交班签</th>
+              <th>双轨记录</th>
+              <th>计工时 / 待核</th>
+              <th>复核状态</th>
+              <th>缺凭据段与分类</th>
+            </tr>
+          </thead>
+          <tbody id="crew-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="crew-panel crew-unresolved-panel" aria-label="待核证据">
+      <header class="crew-panel-head">
+        <h2>待核证据（未知时间不归属任何班次）</h2>
+      </header>
+      <ul class="crew-unresolved-list" id="crew-unresolved"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>复核口径：门牌键 + 时间窗一对一匹配；交班签容差 5s（迟到 3s 仍对回本班并标记）；时间未知/窗外证据一律待核；补签只重算对应班次指纹。</span>
+    </footer>
+  </div>
+
+  <script src="src/dtr-core.js"></script>
+  <script src="src/crew-review.js"></script>
+  <script src="src/crew-data.js"></script>
+  <script src="src/crew-ui.js"></script>
+  <script>
+    window.CrewUI.mountCrewApp();
+  </script>
+</body>
+</html>

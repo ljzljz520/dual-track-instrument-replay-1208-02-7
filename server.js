@@ -5,6 +5,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { handleCrewApi } = require('./src/crew-api.js');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8080);
@@ -39,10 +40,14 @@ function sendFile(res, filePath) {
   });
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let pathname = decodeURIComponent(url.pathname);
+    if (pathname.startsWith('/api/')) {
+      const handled = await handleCrewApi(req, res, pathname, url);
+      if (handled) return;
+    }
     if (pathname === '/') pathname = '/index.html';
     const resolved = path.normalize(path.join(ROOT, pathname));
     if (resolved !== ROOT && !resolved.startsWith(ROOT + path.sep)) {
@@ -63,6 +68,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log('双轨仪表回放窗已启动: http://127.0.0.1:' + PORT + '/  (host ' + HOST + ')');
+  console.log('班组工时复核: http://127.0.0.1:' + PORT + '/crew.html ；API: /api/crew/timesheet');
 });
 
 function shutdown() { server.close(() => process.exit(0)); }

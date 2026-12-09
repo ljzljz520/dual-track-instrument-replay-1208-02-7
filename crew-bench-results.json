@@ -1,0 +1,224 @@
+{
+  "tool": "tools/crew-gate.js",
+  "timestamp": "2026-12-09T03:02:30.777Z",
+  "pass": true,
+  "slaMs": 2000,
+  "concurrentUsers": 10,
+  "sampleTarget": 3000000,
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpuLogical": 10,
+    "affinity": "0-3"
+  },
+  "metrics": {
+    "affinity": "0-3",
+    "datasetBuildMs": 539.5,
+    "tableBuildMs": 325.5,
+    "coldFirstTableMs": 845.5,
+    "inprocessTenConcurrentWallMs": 897.8,
+    "httpFirstResponseMs": 871.4,
+    "httpLastResponseMs": 880,
+    "httpPerRequestMs": [
+      871.3,
+      874.1,
+      874.5,
+      875,
+      875.6,
+      876.1,
+      876.5,
+      876.8,
+      878.2,
+      878.7
+    ]
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "name": "规模带样点总数 = 3,000,000 且字节数正确",
+      "ok": true,
+      "detail": "samples=3000000 bytes=48000124；建带 539.5ms；算表 325.5ms"
+    },
+    {
+      "id": "A2",
+      "name": "规模带双轨 CRC 全通过",
+      "ok": true,
+      "detail": "[{\"id\":1,\"n\":600000,\"crc\":true},{\"id\":2,\"n\":2400000,\"crc\":true}]"
+    },
+    {
+      "id": "A3",
+      "name": "四核约束下首张完整工时表 ≤ 2000ms（冷路径含建带）",
+      "ok": true,
+      "detail": "845.5ms"
+    },
+    {
+      "id": "A4",
+      "name": "冷表叙事不变量（24 班 / 迟到 3000 / 待核 S12,S16）",
+      "ok": true,
+      "detail": "confirmed=22 pending=S12,S16"
+    },
+    {
+      "id": "A5",
+      "name": "10 并发查询共享同一工时表对象（只构建一次）",
+      "ok": true,
+      "detail": "sameRef=true"
+    },
+    {
+      "id": "A6",
+      "name": "10 份结果 24 行指纹完全一致",
+      "ok": true,
+      "detail": "fp_db7b4aec"
+    },
+    {
+      "id": "A7",
+      "name": "10 并发总墙钟 ≤ 2000ms",
+      "ok": true,
+      "detail": "897.8ms"
+    },
+    {
+      "id": "B0",
+      "name": "/api/crew/health 返回 ok 与 SLA",
+      "ok": true,
+      "detail": "{\"ok\":true,\"module\":\"crew-review\",\"defaultDate\":\"2026-12-08\",\"slaMs\":2000}"
+    },
+    {
+      "id": "B1",
+      "name": "默认工时表 24 行且 S16 待核",
+      "ok": true,
+      "detail": "rows=24"
+    },
+    {
+      "id": "B2",
+      "name": "/crew.html 200 且含复核页标题与挂载点",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B3-src/crew-ui.js",
+      "name": "静态资源可达 src/crew-ui.js",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B3-src/crew-review.js",
+      "name": "静态资源可达 src/crew-review.js",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B3-src/crew-data.js",
+      "name": "静态资源可达 src/crew-data.js",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B3-styles.css",
+      "name": "静态资源可达 styles.css",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B3-index.html",
+      "name": "静态资源可达 index.html",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B4",
+      "name": "兼容别名 /api/timesheet 可用",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "B5",
+      "name": "10 个 HTTP 请求全部 200",
+      "ok": true,
+      "detail": "200,200,200,200,200,200,200,200,200,200"
+    },
+    {
+      "id": "B6",
+      "name": "四核下首张完整 3M 工时表 HTTP 可见 ≤ 2000ms",
+      "ok": true,
+      "detail": "first=871.4ms last=880ms"
+    },
+    {
+      "id": "B7",
+      "name": "HTTP 规模表 sampleCount=3,000,000 且扫描 CRC 通过",
+      "ok": true,
+      "detail": "sampleCount=3000000"
+    },
+    {
+      "id": "B8",
+      "name": "10 份 HTTP 工时表指纹一致",
+      "ok": true,
+      "detail": "fp_db7b4aec"
+    },
+    {
+      "id": "N1",
+      "name": "24 班 + 门牌双射 MP-01..24",
+      "ok": true,
+      "detail": "doorMatched=24 bijective=true"
+    },
+    {
+      "id": "N2",
+      "name": "迟到交接签恰好 3000ms 且归 S13（clock 13:00:03），S14 正常",
+      "ok": true,
+      "detail": "[{\"shiftId\":\"S13\",\"eventId\":\"HS-13\",\"lateMs\":3000,\"clock\":\"13:00:03\"}]"
+    },
+    {
+      "id": "N3",
+      "name": "S04 实际退场段 15 分钟且班次通过",
+      "ok": true,
+      "detail": "work=45.5"
+    },
+    {
+      "id": "N4",
+      "name": "S08 确认空台段 60 分钟且 TRK1 全零 CRC 正常",
+      "ok": true,
+      "detail": "zeros=25000/25000"
+    },
+    {
+      "id": "N5",
+      "name": "S12 传输暂停 4 分钟 → 待核 4 分钟；S13 不被连带（pending=0, work=60）",
+      "ok": true,
+      "detail": "S12 pending=4"
+    },
+    {
+      "id": "N6",
+      "name": "S16 缺交班签 → 缺凭据段 5 分钟且待核",
+      "ok": true,
+      "detail": "status=PENDING"
+    },
+    {
+      "id": "N7",
+      "name": "未知时间门牌 DP-UNKNOWN-TIME 保持待核且不出现在任何班次",
+      "ok": true,
+      "detail": "{\"eventId\":\"DP-UNKNOWN-TIME\",\"kind\":\"door\",\"groupId\":null,\"doorplate\":\"MP-??\",\"t\":null,\"timeUnknown\":true,\"reason\":\"UNKNOWN_TIME\",\"text\":\"时间未知，保持待核，不归属任何班次\",\"cl"
+    },
+    {
+      "id": "C1",
+      "name": "补签 HTTP 200 且 changedShiftIds 恰为 [S16]",
+      "ok": true,
+      "detail": "status=200 changed=[\"S16\"]"
+    },
+    {
+      "id": "C2",
+      "name": "S16 补签后复核通过且带 supplemental 标记",
+      "ok": true,
+      "detail": "复核通过 / HS-SUP-S16-mxfjltfn"
+    },
+    {
+      "id": "C3",
+      "name": "其余 23 个班次指纹与补签前逐行一致（补签只改变相应班次）",
+      "ok": true,
+      "detail": "23/23 未变"
+    },
+    {
+      "id": "C4",
+      "name": "补签结果在后续 GET 中保持（服务缓存已更新）",
+      "ok": true,
+      "detail": "CONFIRMED"
+    }
+  ]
+}
